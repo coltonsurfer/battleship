@@ -1,6 +1,6 @@
 import { useGame } from '../context/GameContext';
 import { useTranslation } from '../hooks/useTranslation';
-import { SHIP_DEFS } from '../game/constants';
+import { shipDefs } from '../game/constants';
 import type { ShipId } from '../game/types';
 
 import broncoBattleshipIcon from '../assets/bronco_battleship_4x1.svg';
@@ -9,7 +9,7 @@ import cowboyCruiserIcon from '../assets/cowboy_cruiser_3x1.svg';
 import lassoDestroyerIcon from '../assets/lasso_destroyer_2x1.svg';
 import stampedeSubIcon from '../assets/stampede_sub_3x1.svg';
 
-const SHIP_SPRITES: Record<ShipId, string> = {
+const shipSprites: Record<ShipId, string> = {
   carrier: cattleCarrierIcon,
   battleship: broncoBattleshipIcon,
   cruiser: cowboyCruiserIcon,
@@ -17,7 +17,7 @@ const SHIP_SPRITES: Record<ShipId, string> = {
   destroyer: lassoDestroyerIcon
 };
 
-const SHIP_METRIC_VALUES: Record<ShipId, Array<{ metricKey: string; value: string }>> = {
+const shipMetricValues: Record<ShipId, Array<{ metricKey: string; value: string }>> = {
   carrier: [
     { metricKey: 'armor', value: '★★☆' }
   ],
@@ -42,9 +42,9 @@ export function ArsenalShowcase() {
   
   // Get ships that are actually placed on the board
   const placedShips = boardPlayer.ships.map(shipPlacement => {
-    const shipDef = SHIP_DEFS[shipPlacement.shipId];
-    const metricValues = SHIP_METRIC_VALUES[shipPlacement.shipId];
-    const sprite = SHIP_SPRITES[shipPlacement.shipId];
+    const shipDef = shipDefs[shipPlacement.shipId];
+    const metricValues = shipMetricValues[shipPlacement.shipId];
+    const sprite = shipSprites[shipPlacement.shipId];
     
     const metrics = [
       { label: t('ship.metric.size'), value: String(shipDef.length) },
