@@ -1,4 +1,4 @@
-import { BOARD_SIZE, DEFAULT_SHIPS, SHIP_ORDER } from './constants';
+import { boardSize, defaultShips, shipOrder } from './constants';
 import type {
   BoardState,
   CellState,
@@ -10,7 +10,7 @@ import type {
   ShotOutcome
 } from './types';
 
-const ORIENTATION_VECTORS: Record<Orientation, Coordinate> = {
+const orientationVectors: Record<Orientation, Coordinate> = {
   horizontal: { x: 1, y: 0 },
   vertical: { x: 0, y: 1 }
 };
@@ -23,12 +23,12 @@ function createEmptyGrid(size: number): CellState[][] {
   );
 }
 
-export function createEmptyBoard(size: number = BOARD_SIZE): BoardState {
+export function createEmptyBoard(size: number = boardSize): BoardState {
   return {
     size,
     grid: createEmptyGrid(size),
     ships: [],
-    remainingShips: [...SHIP_ORDER]
+    remainingShips: [...shipOrder]
   };
 }
 
@@ -37,7 +37,7 @@ function isWithinBounds({ x, y }: Coordinate, size: number): boolean {
 }
 
 function getShipCells(origin: Coordinate, length: number, orientation: Orientation): Coordinate[] {
-  const delta = ORIENTATION_VECTORS[orientation];
+  const delta = orientationVectors[orientation];
   return Array.from({ length }, (_, idx) => ({
     x: origin.x + delta.x * idx,
     y: origin.y + delta.y * idx
@@ -145,7 +145,7 @@ export function randomizeFleet(seed: number = Date.now()): BoardState {
   const rand = mulberry32(seed);
   let board = createEmptyBoard();
 
-  for (const ship of DEFAULT_SHIPS) {
+  for (const ship of defaultShips) {
     let placed = false;
     let attempts = 0;
 
@@ -227,7 +227,7 @@ export function fireAt(board: BoardState, coord: Coordinate): [BoardState, ShotO
 }
 
 export function isFleetComplete(board: BoardState): boolean {
-  return board.ships.length === DEFAULT_SHIPS.length;
+  return board.ships.length === defaultShips.length;
 }
 
 export function isVictory(board: BoardState): boolean {
