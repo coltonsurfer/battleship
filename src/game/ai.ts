@@ -1,4 +1,4 @@
-import { SHIP_DEFS } from './constants';
+import { shipDefs } from './constants';
 import type { AIMemory, BoardState, Coordinate, Difficulty, ShipDefinition } from './types';
 
 const serialize = ({ x, y }: Coordinate) => `${x},${y}`;
@@ -191,7 +191,7 @@ export function pickHardShot(board: BoardState, ctx: AIMemory): AIShotResult {
 
   // Build probability heatmap based on all possible ship placements
   for (const shipId of board.remainingShips) {
-    const ship = SHIP_DEFS[shipId];
+    const ship = shipDefs[shipId];
     const placements = enumeratePlacements(ship, board, hits, misses);
     
     // Weight longer ships more heavily (they're harder to hide)
