@@ -8,7 +8,7 @@ import {
   pickShotByDifficulty
 } from '../game/ai';
 import { createEmptyBoard } from '../game/engine';
-import { SHIP_DEFS } from '../game/constants';
+import { shipDefs } from '../game/constants';
 
 const serialize = ({ x, y }: { x: number; y: number }) => `${x},${y}`;
 
@@ -36,7 +36,7 @@ describe('AI strategies', () => {
   it('hard mode selects the only viable neighbouring cell', () => {
     const board = createEmptyBoard();
     board.remainingShips = ['destroyer'];
-    board.grid[4][4] = { status: 'hit', shipId: SHIP_DEFS.destroyer.id };
+    board.grid[4][4] = { status: 'hit', shipId: shipDefs.destroyer.id };
     board.grid[4][3] = { status: 'miss' };
     board.grid[4][5] = { status: 'miss' };
     board.grid[3][4] = { status: 'miss' };
@@ -62,7 +62,7 @@ describe('AI strategies', () => {
 
     const hardBoard = createEmptyBoard();
     hardBoard.remainingShips = ['destroyer'];
-    hardBoard.grid[4][4] = { status: 'hit', shipId: SHIP_DEFS.destroyer.id };
+    hardBoard.grid[4][4] = { status: 'hit', shipId: shipDefs.destroyer.id };
     hardBoard.grid[4][3] = { status: 'miss' };
     hardBoard.grid[4][5] = { status: 'miss' };
     hardBoard.grid[3][4] = { status: 'miss' };
