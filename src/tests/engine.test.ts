@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { BOARD_SIZE, SHIP_DEFS } from '../game/constants';
+import { boardSize, shipDefs } from '../game/constants';
 import {
   createEmptyBoard,
   placeShip,
@@ -11,14 +11,14 @@ import {
   randomizeFleet
 } from '../game/engine';
 
-const destroyer = SHIP_DEFS.destroyer;
+const destroyer = shipDefs.destroyer;
 
 describe('game engine', () => {
   it('creates an empty board with correct dimensions', () => {
     const board = createEmptyBoard();
-    expect(board.size).toBe(BOARD_SIZE);
-    expect(board.grid).toHaveLength(BOARD_SIZE);
-    expect(board.grid.every(row => row.length === BOARD_SIZE)).toBe(true);
+    expect(board.size).toBe(boardSize);
+    expect(board.grid).toHaveLength(boardSize);
+    expect(board.grid.every(row => row.length === boardSize)).toBe(true);
   });
 
   it('validates placement bounds and prevents overlap', () => {
@@ -50,7 +50,7 @@ describe('game engine', () => {
 
   it('randomizes fleet ensuring all ships are placed without overlap', () => {
     const board = randomizeFleet(1234);
-    expect(board.ships).toHaveLength(Object.keys(SHIP_DEFS).length);
+    expect(board.ships).toHaveLength(Object.keys(shipDefs).length);
     expect(isFleetComplete(board)).toBe(true);
 
     const occupiedCells = new Set<string>();
