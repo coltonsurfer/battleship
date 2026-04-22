@@ -19,7 +19,7 @@ function GameLayout() {
     phase,
     difficulty,
     boardPlayer,
-    boardAI,
+    boardAi,
     aiThinking,
     history,
     isHistoryOpen,
@@ -31,7 +31,7 @@ function GameLayout() {
   const viewingHistory = historyCursor !== null;
   const historyBoards = viewingHistory ? getHistoryAtTurn(state, historyCursor) : null;
   const playerBoardDisplay = historyBoards?.player ?? boardPlayer;
-  const aiBoardDisplay = historyBoards?.ai ?? boardAI;
+  const aiBoardDisplay = historyBoards?.ai ?? boardAi;
 
   const statusText = useMemo(() => {
     if (phase === 'setup') return t('status.placeFleet');

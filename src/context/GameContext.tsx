@@ -8,7 +8,7 @@ import {
   type PropsWithChildren
 } from 'react';
 
-import { BOARD_SIZE, DEFAULT_DIFFICULTY, DEFAULT_SHIPS } from '../game/constants';
+import { boardSize, defaultDifficulty, defaultShips } from '../game/constants';
 import {
   cloneBoard,
   createEmptyBoard,
@@ -61,13 +61,13 @@ const GameContext = createContext<{ state: GameState; dispatch: Dispatch<GameAct
 );
 
 const getRemainingShips = (board: BoardState): ShipId[] =>
-  DEFAULT_SHIPS.filter((ship): boolean => !board.ships.some(s => s.shipId === ship.id)).map(
+  defaultShips.filter((ship): boolean => !board.ships.some(s => s.shipId === ship.id)).map(
     ({ id }) => id
   );
 
-function createInitialState(difficulty: Difficulty = DEFAULT_DIFFICULTY): GameState {
-  const boardPlayer = createEmptyBoard(BOARD_SIZE);
-  const boardAI = createEmptyBoard(BOARD_SIZE);
+function createInitialState(difficulty: Difficulty = defaultDifficulty): GameState {
+  const boardPlayer = createEmptyBoard(boardSize);
+  const boardAi = createEmptyBoard(boardSize);
   
   const storedDifficulty = localStorage.getItem('battleship_difficulty');
   const finalDifficulty = (storedDifficulty === 'easy' || storedDifficulty === 'medium' || storedDifficulty === 'hard')
@@ -84,10 +84,10 @@ function createInitialState(difficulty: Difficulty = DEFAULT_DIFFICULTY): GameSt
     difficulty: finalDifficulty,
     language: finalLanguage,
     boardPlayer,
-    boardAI,
+    boardAi,
     aiMemory: ensureAIContext(),
     initialBoardPlayer: undefined,
-    initialBoardAI: undefined,
+    initialBoardAi: undefined,
     turnCount: 1,
     history: [],
     historyCursor: null,
@@ -144,13 +144,13 @@ function reducer(state: GameState, action: GameAction): GameState {
       if (!isFleetComplete(state.boardPlayer)) {
         throw new Error('Cannot start game until all ships are placed.');
       }
-      const boardAI = randomizeFleet(action.seed ?? Date.now());
+      const boardAi = randomizeFleet(action.seed ?? Date.now());
       return {
         ...state,
         phase: 'playerTurn',
-        boardAI,
+        boardAi,
         initialBoardPlayer: cloneBoard(state.boardPlayer),
-        initialBoardAI: cloneBoard(boardAI),
+        initialBoardAi: cloneBoard(boardAi),
         aiMemory: ensureAIContext(),
         turnCount: 1,
         history: [],
@@ -163,7 +163,7 @@ function reducer(state: GameState, action: GameAction): GameState {
     case 'PLAYER_FIRE': {
       if (state.phase !== 'playerTurn') return state;
       const { coordinate } = action.payload;
-      const [boardAI, outcome] = fireAt(state.boardAI, coordinate);
+      const [boardAi, outcome] = fireAt(state.boardAi, coordinate);
 
       const historyEntry = {
         turn: state.turnCount,
@@ -175,10 +175,10 @@ function reducer(state: GameState, action: GameAction): GameState {
         timestamp: Date.now()
       };
 
-      if (isVictory(boardAI)) {
+      if (isVictory(boardAi)) {
         return {
           ...state,
-          boardAI,
+          boardAi,
           history: [...state.history, historyEntry],
           winner: 'player',
           phase: 'finished',
@@ -190,7 +190,7 @@ function reducer(state: GameState, action: GameAction): GameState {
 
       return {
         ...state,
-        boardAI,
+        boardAi,
         history: [...state.history, historyEntry],
         phase: 'aiTurn',
         aiThinking: true,
