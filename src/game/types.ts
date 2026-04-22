@@ -62,9 +62,9 @@ export interface GameState {
   difficulty: Difficulty;
   language: 'en' | 'es';
   boardPlayer: BoardState;
-  boardAI: BoardState;
+  boardAi: BoardState;
   initialBoardPlayer?: BoardState;
-  initialBoardAI?: BoardState;
+  initialBoardAi?: BoardState;
   aiMemory: AIMemory;
   turnCount: number;
   history: TurnRecord[];

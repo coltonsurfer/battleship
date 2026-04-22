@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { DEFAULT_SHIPS, SHIP_DEFS } from '../game/constants';
+import { defaultShips, shipDefs } from '../game/constants';
 import { placeShip, removeShip } from '../game/engine';
 import type { Coordinate, Orientation, ShipId } from '../game/types';
 import { useGame } from '../context/GameContext';
@@ -18,7 +18,7 @@ export function FleetSetup() {
   const [activeShip, setActiveShip] = useState<ShipId | null>(null);
 
   const remainingShips = useMemo(
-    () => DEFAULT_SHIPS.filter(ship => !boardPlayer.ships.some(s => s.shipId === ship.id)),
+    () => defaultShips.filter(ship => !boardPlayer.ships.some(s => s.shipId === ship.id)),
     [boardPlayer.ships]
   );
 
@@ -51,7 +51,7 @@ export function FleetSetup() {
       const placement = boardPlayer.ships.find(ship => ship.shipId === shipId);
       if (!placement) return false;
 
-      const ship = SHIP_DEFS[shipId];
+      const ship = shipDefs[shipId];
       const clearedBoard = removeShip(boardPlayer, shipId);
       try {
         const updatedBoard = placeShip(clearedBoard, ship, placement.origin, nextOrientation);
@@ -102,7 +102,7 @@ export function FleetSetup() {
 
     const targetShipId = activeShip ?? shipToPlace;
     if (!targetShipId) return;
-    const ship = SHIP_DEFS[targetShipId];
+    const ship = shipDefs[targetShipId];
     try {
       const board = placeShip(boardPlayer, ship, coord, orientation);
       dispatch({ type: 'SET_PLAYER_BOARD', payload: { board } });
@@ -116,7 +116,7 @@ export function FleetSetup() {
     dispatch({ type: 'START_GAME' });
   };
 
-  const isReady = boardPlayer.ships.length === DEFAULT_SHIPS.length;
+  const isReady = boardPlayer.ships.length === defaultShips.length;
 
   return (
     <div id="fleet" className="panel" aria-label={t('fleet.fleetPlacement')} role="region">
@@ -157,7 +157,7 @@ export function FleetSetup() {
         <aside>
           <h3>{t('fleet.remainingHerd')}</h3>
           <ul className="fleet-list">
-            {DEFAULT_SHIPS.map(ship => {
+            {defaultShips.map(ship => {
               const placed = boardPlayer.ships.some(s => s.shipId === ship.id);
               const isSelected = activeShip === ship.id || (!activeShip && shipToPlace === ship.id);
               const shipName = t(`ship.${ship.id}` as any);

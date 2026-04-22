@@ -5,19 +5,19 @@ export interface ReplaySnapshot {
   turn: number;
   shooter: 'player' | 'ai';
   boardPlayer: BoardState;
-  boardAI: BoardState;
+  boardAi: BoardState;
 }
 
 export function createReplaySnapshots(initial: GameState): ReplaySnapshot[] {
   let boardPlayer = cloneBoard(initial.initialBoardPlayer ?? initial.boardPlayer);
-  let boardAI = cloneBoard(initial.initialBoardAI ?? initial.boardAI);
+  let boardAi = cloneBoard(initial.initialBoardAi ?? initial.boardAi);
 
   const snapshots: ReplaySnapshot[] = [
     {
       turn: 0,
       shooter: 'player',
       boardPlayer: cloneBoard(boardPlayer),
-      boardAI: cloneBoard(boardAI)
+      boardAi: cloneBoard(boardAi)
     }
   ];
 
@@ -26,7 +26,7 @@ export function createReplaySnapshots(initial: GameState): ReplaySnapshot[] {
       turn: record.turn,
       shooter: record.shooter,
       boardPlayer: cloneBoard(boardPlayer),
-      boardAI: cloneBoard(boardAI)
+      boardAi: cloneBoard(boardAi)
     };
     snapshots.push(snapshot);
   });
@@ -38,12 +38,12 @@ export function getHistoryAtTurn(game: GameState, turn: number | null): { player
   if (turn === null || game.history.length === 0 || game.phase === 'setup') {
     return {
       player: game.boardPlayer,
-      ai: game.boardAI
+      ai: game.boardAi
     };
   }
 
   let playerBoard = cloneBoard(game.initialBoardPlayer ?? game.boardPlayer);
-  let aiBoard = cloneBoard(game.initialBoardAI ?? game.boardAI);
+  let aiBoard = cloneBoard(game.initialBoardAi ?? game.boardAi);
 
   const sortedHistory = [...game.history].sort((a, b) => a.turn - b.turn);
 
