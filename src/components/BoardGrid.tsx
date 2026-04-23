@@ -19,7 +19,7 @@ interface BoardGridProps {
 
 const cellKey = ({ x, y }: Coordinate) => `${x},${y}`;
 
-const SHIP_SPRITES: Record<ShipId, string> = {
+const shipSprites: Record<ShipId, string> = {
   carrier: cattleCarrierIcon,
   battleship: broncoBattleshipIcon,
   cruiser: cowboyCruiserIcon,
@@ -91,7 +91,7 @@ export function BoardGrid({
     mode === 'player'
       ? board.ships
           .map(ship => {
-            const sprite = SHIP_SPRITES[ship.shipId];
+            const sprite = shipSprites[ship.shipId];
             if (!sprite) return null;
             return {
               ship,
